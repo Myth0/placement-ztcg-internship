@@ -1,0 +1,21 @@
+title = "Placement ZTCG Internship gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic examples and documentation placeholders"
+paths = [
+  '''logs/sample_security_logs\.jsonl''',
+  '''README\.md''',
+  '''SECURITY\.md'''
+]
+regexes = [
+  '''(?i)(example|synthetic|placeholder|changeme|your[_-]?api[_-]?key)'''
+]
+
+[[rules]]
+id = "generic-api-key-assignment"
+description = "Generic API key assignment"
+regex = '''(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*["'][A-Za-z0-9_\-]{16,}["']'''
+keywords = ["api_key", "apikey", "secret", "token", "password"]
